@@ -238,8 +238,7 @@
 支持链接格式：
 
 * `https://live.douyin.com/直播ID`
-
-**目前不支持直播分享短链接！**
+* `https://v.douyin.com/分享码/`
 
 下载说明：
 
