@@ -1,3 +1,23 @@
+<div align="center">
+<img src="https://github.com/JoeanAmier/TikTokDownloader/blob/master/static/images/TikTokDownloader.png" alt="TikTokDownloader" height="256" width="256"><br>
+<h1>TikTokDownloader 文档</h1>
+<a href="https://github.com/JoeanAmier/TikTokDownloader/blob/master/license">
+<img src="https://img.shields.io/github/license/JoeanAmier/TikTokDownloader" alt="GNU General Public License v3.0">
+</a>
+<a href="https://github.com/JoeanAmier/TikTokDownloader/releases/latest">
+<img src="https://img.shields.io/github/v/release/JoeanAmier/TikTokDownloader" alt="TikTokDownloader">
+</a>
+<a href="https://sourcery.ai">
+<img src="https://img.shields.io/badge/Sourcery-enabled-ffd900" alt="Sourcery">
+</a>
+<img src="https://img.shields.io/github/stars/JoeanAmier/TikTokDownloader?color=green" alt="stars">
+<a href="https://github.com/JoeanAmier/TikTokDownloader/blob/master/docs/QQ%E7%BE%A4%E8%81%8A%E4%BA%8C%E7%BB%B4%E7%A0%81.png">
+<img src="https://img.shields.io/badge/QQ%E7%BE%A4%E8%81%8A-830227445-ba79b1" alt="群聊">
+</a>
+</div>
+<br>
+<p>🔥 <b>TikTok 视频/图集/原声；抖音视频/图集/直播/原声/合集/评论/账号/搜索/热榜数据采集工具：</b>完全开源，基于 Requests 模块实现；批量下载抖音账号发布页或者喜欢页的作品；单独下载抖音链接或 TikTok 链接对应的作品；获取抖音直播推流地址；下载抖音直播视频；采集抖音作品评论数据；批量下载抖音合集作品；采集抖音账号详细数据；采集抖音用户 / 作品搜索结果；采集抖音热榜数据。</p>
+<hr>
 <h1>快速入门</h1>
 <ol>
 <li>安装不低于 <code>3.10</code> 版本的 <a href="https://www.python.org/">Python</a> 解释器</li>
