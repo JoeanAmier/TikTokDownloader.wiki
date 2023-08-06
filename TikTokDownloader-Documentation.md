@@ -488,6 +488,7 @@
 <p>储存名称格式：<code>HOT_时间戳_热榜名称</code></p>
 <h2>Web API 接口模式</h2>
 <p>启动服务器，提供 API 调用服务，可以部署至私有服务器。</p>
+<p>未进行高并发测试，可能存在问题！</p>
 <p><strong>API 接口通用说明：</strong></p>
 <ul>
 <li>请求类型：<code>POST</code></li>
@@ -597,6 +598,30 @@
 {
   "live": [
     "直播数据，JSON 格式"
+  ],
+  "message": "success"
+}
+```
+
+<h3>作品评论数据接口</h3>
+<p>返回作品评论数据</p>
+<p>请求接口：<code>/comment/</code></p>
+<p>请求参数</p>
+
+```json
+{
+  "url": "作品链接，字符串，必需"
+}
+```
+
+<p>响应参数</p>
+
+```json
+{
+  "comment": [
+    "评论数据-1，JSON 格式",
+    "评论数据-2，JSON 格式",
+    "..."
   ],
   "message": "success"
 }
