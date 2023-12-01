@@ -15,7 +15,7 @@
 <img alt="GitHub all releases" src="https://img.shields.io/github/downloads/JoeanAmier/TikTokDownloader/total?color=3eb370">
 </div>
 <br>
-<p>🔥 <b>TikTok 视频/图集/原声；抖音主页/视频/图集/收藏/直播/原声/合集/评论/账号/搜索/热榜数据采集工具：</b>完全开源，基于 Requests 模块实现的免费工具；批量下载抖音账号发布、喜欢、收藏的作品；单独下载抖音链接或 TikTok 链接对应的作品；获取抖音直播推流地址；下载抖音直播视频；采集抖音作品评论数据；批量下载抖音合集作品；采集抖音账号详细数据；采集抖音用户 / 作品 / 直播搜索结果；采集抖音热榜数据。</p>
+<p>🔥 <b>TikTok 主页/视频/图集/原声；抖音主页/视频/图集/收藏/直播/原声/合集/评论/账号/搜索/热榜数据采集工具：</b>完全开源，基于 Requests 模块实现的免费工具；批量下载抖音账号发布、喜欢、收藏作品；批量下载 TikTok 账号主页作品；下载抖音链接或 TikTok 链接作品；获取抖音直播推流地址；下载抖音直播视频；采集抖音作品评论数据；批量下载抖音合集作品；采集抖音账号详细数据；采集抖音用户 / 作品 / 直播搜索结果；采集抖音热榜数据。</p>
 <p>⭐ <b>此文档正在完善中，如有发现任何错误或描述不清楚之处，请告知作者以便改进。</b></p>
 <hr>
 <h1>快速入门</h1>
@@ -34,7 +34,7 @@
 </li>
 <li>查看屏幕输出的 TikTokDownloader 免责声明，根据提示输入内容</li>
 <li>将 Cookie 信息写入配置文件
-<ol><b>手动复制粘贴</b>
+<ol><b>手动复制粘贴(推荐)</b>
 <li>参考 <a href="https://github.com/JoeanAmier/TikTokDownloader/blob/master/docs/Cookie%E6%95%99%E7%A8%8B.md">Cookie 提取教程</a>，复制所需 Cookie 至剪贴板</li>
 <li>选择 <code>复制粘贴写入 Cookie</code> 选项，按照提示将 Cookie 写入配置文件</li>
 </ol>
@@ -89,7 +89,7 @@
 <td align="center">直播</td>
 </tr>
 <tr>
-<td align="center"><code>https://www.tiktok.com/@账号昵称/video/作品ID</code></td>
+<td align="center"><code>https://www.tiktok.com/@TikTok号/video/作品ID</code></td>
 <td align="center">账号、视频、图集</td>
 </tr>
 </tbody></table>
@@ -105,7 +105,7 @@
 <li>程序所有数据均储存至 <code>root</code> 参数路径下的 <code>Data</code> 文件夹。</li>
 </ul>
 <h2>直播下载</h2>
-<p><code>获取直播推流地址</code> 功能支持调用 <code>ffmpeg</code> 下载直播，程序会优先调用系统环境的 <code>ffmpeg</code>，其次调用 <code>ffmpeg_path</code> 参数指定的 <code>ffmpeg</code>，如果 <code>ffmpeg</code> 不可用，程序将会调用内置下载器下载直播。</p>
+<p><code>获取直播推流地址</code> 功能支持调用 <code>ffmpeg</code> 下载直播，程序会优先调用系统环境的 <code>ffmpeg</code>，其次调用 <code>ffmpeg</code> 参数指定的 <code>ffmpeg</code>，如果 <code>ffmpeg</code> 不可用，程序将会调用内置下载器下载直播。</p>
 <p>建议配置 <code>ffmpeg</code> 环境，<code>ffmpeg.exe</code> 可前往 <a href="http://ffmpeg.org/download.html">官方网站</a> 获取。</p>
 <h2>功能简介</h2>
 <table>
@@ -202,13 +202,13 @@
 </tr>
 <tr>
 <td align="center">owner_url[mark, url]</td>
-<td align="center">[dict[str, str]]</td>
+<td align="center">dict[str, str]</td>
 <td align="center">已登录 Cookie 的账号标识, 账号主页链接, 批量下载收藏作品时使用<br>用于获取账号昵称和 UID, 以字典格式包含两个参数</td>
 </tr>
 <tr>
 <td align="center">root</td>
 <td align="center">str</td>
-<td align="center">作品文件和数据记录保存路径, 默认值: <code>项目根路径</code></td>
+<td align="center">作品文件和数据记录保存路径, 建议使用绝对路径，默认值: <code>项目根路径</code></td>
 </tr>
 <tr>
 <td align="center">folder_name</td>
@@ -218,12 +218,12 @@
 <tr>
 <td align="center">name_format</td>
 <td align="center">str</td>
-<td align="center">文件保存时的命名规则, 值之间使用空格分隔<br>默认值: 作品类型-发布时间-账号昵称-描述<br><code>id</code>: 唯一值, <code>desc</code>: 描述, <code>create_time</code>: 发布时间<br><code>nickname</code>: 账号昵称, <code>mark</code>: 账号标识, <code>uid</code>: 账号UID, <code>type</code>: 作品类型</td>
+<td align="center">文件保存时的命名规则, 值之间使用空格分隔<br>默认值: 发布时间-作品类型-账号昵称-描述<br><code>id</code>: 唯一值, <code>desc</code>: 描述, <code>create_time</code>: 发布时间<br><code>nickname</code>: 账号昵称, <code>mark</code>: 账号标识, <code>uid</code>: 账号UID, <code>type</code>: 作品类型</td>
 </tr>
 <tr>
 <td align="center">date_format</td>
 <td align="center">str</td>
-<td align="center">发布时间的格式, 默认值: <code>年-月-日 时.分.秒</code><br>注意: Windows 系统的文件名称不能包含英文冒号 <code>:</code></td>
+<td align="center">日期时间格式, 默认值: <code>年-月-日 时:分:秒</code></td>
 </tr>
 <tr>
 <td align="center">split</td>
@@ -233,7 +233,7 @@
 <tr>
 <td align="center">folder_mode</td>
 <td align="center">bool</td>
-<td align="center">是否将每个作品的文件储存至单独的文件夹，文件夹名称格式与 <code>folder_name</code> 参数保持一致，默认值: <code>false</code></td>
+<td align="center">是否将每个作品的文件储存至单独的文件夹，文件夹名称格式与 <code>name_format</code> 参数保持一致，默认值: <code>false</code></td>
 </tr>
 <tr>
 <td align="center">music</td>
@@ -247,7 +247,7 @@
 </tr>
 <tr>
 <td align="center">cookie</td>
-<td align="center">dict/str</td>
+<td align="center">dict | str</td>
 <td align="center">抖音网页版 Cookie, 必需参数; 建议通过程序写入配置文件，亦可手动编辑</td>
 </tr>
 <tr>
@@ -278,7 +278,7 @@
 <tr>
 <td align="center">chunk</td>
 <td align="center">int</td>
-<td align="center">每次从服务器接收的数据块大小, 单位字节; 默认值：<code>524288</code>(512 KB)</td>
+<td align="center">每次从服务器接收的数据块大小, 单位字节; 默认值：<code>1048576</code>(1 MB)</td>
 </tr>
 <tr>
 <td align="center">max_retry</td>
@@ -288,7 +288,7 @@
 <tr>
 <td align="center">max_pages</td>
 <td align="center">int</td>
-<td align="center">批量下载账号喜欢作品、收藏作品或者采集作品评论数据时<br>请求数据的最大次数，默认值: <code>0</code> 代表不限制</td>
+<td align="center">批量下载账号喜欢作品、收藏作品或者采集作品评论数据时<br>请求数据的最大次数（不包括异常重试），默认值: <code>0</code> 代表不限制</td>
 </tr>
 <tr>
 <td align="center">default_mode</td>
@@ -296,7 +296,7 @@
 <td align="center">程序启动的默认模式</td>
 </tr>
 <tr>
-<td align="center">ffmpeg_path</td>
+<td align="center">ffmpeg</td>
 <td align="center">str</td>
 <td align="center"><code>ffmpeg.exe</code> 路径，下载直播时使用，如果系统环境存在 <code>ffmpeg</code> 或者不想使用 <code>ffmpeg</code>，可以不设置该参数</td>
 </tr>
@@ -316,7 +316,7 @@
     {
       "mark": "",
       "url": "账号主页链接-2",
-      "tab": "post",
+      "tab": "favorite",
       "earliest": "2023/7/1",
       "latest": ""
     }
@@ -332,7 +332,7 @@
     }
   ],
   "owner_url": {
-    "mark": "已登录 Cookie 的账号标识，可以设置为空字符串",
+    "mark": "已登录 Cookie 的账号标识，可以设置为空字符串（可选）",
     "url": "已登录 Cookie 的账号主页链接（可选）"
   },
   "root": "C:\\TikTokDownloader",
@@ -352,17 +352,50 @@
   "original_cover": false,
   "proxies": "http://127.0.0.1:9999",
   "download": true,
-  "max_size": 10485760,
-  "chunk": 1048576,
+  "max_size": 104857600,
+  "chunk": 10485760,
   "max_retry": 10,
   "max_pages": 2,
   "default_mode": 3,
-  "ffmpeg_path": "C:\\TikTokDownloader\\ffmpeg.exe"
+  "ffmpeg": "C:\\TikTokDownloader\\ffmpeg.exe"
 }
 ```
 
 <p><strong>服务器部署模式：</strong> 仅 <code>cookie</code>、<code>proxies</code>、<code>max_retry</code> 参数生效，其余参数均不生效，但仍需正确编辑配置文件。</p>
 <h2>参数详解</h2>
+<h3>下载喜欢作品</h3>
+
+```json
+{
+  "accounts_urls": [
+    {
+      "mark": "",
+      "url": "账号主页链接-1",
+      "tab": "favorite",
+      "earliest": "",
+      "latest": ""
+    },
+    {
+      "mark": "",
+      "url": "账号主页链接-2",
+      "tab": "post",
+      "earliest": "",
+      "latest": ""
+    },
+    {
+      "mark": "",
+      "url": "账号主页链接-3",
+      "tab": "favorite",
+      "earliest": "",
+      "latest": ""
+    }
+  ]
+}
+```
+
+<p>将待下载的账号信息写入配置文件，每个账号对应一个对象/字典，<code>tab</code> 参数设置为 <code>favorite</code> 代表批量下载喜欢作品，支持多账号。</p>
+
+<h3>文件储存路径</h3>
 
 ```json
 {
@@ -371,7 +404,8 @@
 }
 ```
 
-<p>代表程序会将下载的文件和记录的数据储存至 <code>C:\TikTokDownloader</code> 文件夹内，单独下载的作品文件会储存至 <code>C:\TikTokDownloader\SOLO</code> 文件夹内。</p>
+<p>代表程序会将下载的文件和记录的数据储存至 <code>C:\TikTokDownloader</code> 文件夹内，链接下载的作品文件会储存至 <code>C:\TikTokDownloader\SOLO</code> 文件夹内。</p>
+<h3>文件名称格式</h3>
 
 ```json
 {
@@ -385,6 +419,7 @@
 <li>如果作品没有描述，保存时文件名称的描述内容将替换为作品 ID</li>
 <li>批量下载链接作品时，如果在 <code>name_format</code> 参数中设置了 <code>mark</code> 字段，程序会自动替换为 <code>nickname</code> 字段</li>
 </ul>
+<h3>日期时间格式</h3>
 
 ```json
 {
@@ -393,6 +428,7 @@
 ```
 
 <p>代表发布时间格式为：XXXX年-XX月-XX日，详细设置规则可以 <a href="https://docs.python.org/zh-cn/3/library/time.html?highlight=strftime#time.strftime">查看文档</a></p>
+<h3>数据储存格式</h3>
 
 ```json
 {
@@ -401,26 +437,29 @@
 ```
 
 <p>代表使用 <code>XLSX</code> 格式储存程序采集数据。</p>
+<h3>文件大小限制</h3>
 
 ```json
 {
-  "max_size": 10485760
+  "max_size": 104857600
 }
 ```
 
-<p>代表作品文件大小限制为 10485760 字节(10 MB)，超过该大小的作品文件会自动跳过下载；直播文件不受限制。</p>
+<p>代表作品文件大小限制为 104857600 字节(100 MB)，超过该大小的作品文件会自动跳过下载；直播文件不受限制。</p>
+<h3>文件分块下载</h3>
 
 ```json
 {
-  "chunk": 1048576
+  "chunk": 10485760
 }
 ```
 
-<p>代表下载文件时每次从服务器接收 1048576 字节 (1 MB)的数据块。</p>
+<p>代表下载文件时每次从服务器接收 10485760 字节 (10 MB)的数据块。</p>
 <ul>
 <li>影响下载速度：较大的 chunk 会增加每次下载的数据量，从而提高下载速度。相反，较小的 chunk 会降低每次下载的数据量，可能导致下载速度稍慢。</li>
 <li>影响内存占用：较大的 chunk 会一次性加载更多的数据到内存中，可能导致内存占用增加。相反，较小的 chunk 会减少每次加载的数据量，从而降低内存占用。</li>
 </ul>
+<h3>请求次数限制</h3>
 
 ```json
 {
@@ -430,6 +469,7 @@
 
 <p>代表批量下载账号喜欢作品、收藏作品或者采集作品评论数据时，仅获取前 <code>2</code> 页数据；用于解决批量下载账号喜欢作品、收藏作品需要获取全部数据的问题，以及作品评论数据数量过多的采集问题。</p>
 <p>不影响批量下载账号发布作品，如需控制账号发布作品数据获取次数，可使用 <code>earliest</code> 和 <code>latest</code> 参数实现。</p>
+<h3>默认启动模式</h3>
 
 ```json
 {
@@ -438,6 +478,7 @@
 ```
 
 <p>代表运行程序自动进入 <code>终端命令行模式</code>，其他示例：<code>4</code> 代表 <code>Web API 接口模式</code>，<code>5</code> 代表 <code>Web UI 交互模式</code>，<code>6</code> 代表 <code>服务器部署模式</code>。</p>
+<h3>程序代理设置</h3>
 
 ```json
 {
@@ -453,30 +494,74 @@
 </ul>
 
 <h1>高级配置</h1>
-<p>如果想要进一步修改程序功能，可以编辑 <code>src/Customizer.py</code> 文件，按照注释指引和实际需求进行自定义修改。</p>
+<p>如果想要进一步修改程序功能，可以编辑 <code>src/Customizer.py</code> 文件（不适用于 EXE 程序），按照注释指引和实际需求进行自定义修改。</p>
 <b>部分可自定义设置的功能：</b>
 <ul>
 <li>设置作品文件下载的最大线程数量</li>
 <li>设置文件名称的作品描述长度限制</li>
 <li>设置非法字符替换规则</li>
+<li>开启服务器模式局域网访问功能</li>
 <li>设置服务器模式主机及端口</li>
 <li>设置 Cookie 更新间隔</li>
 <li>设置彩色交互提示颜色</li>
 <li>设置请求数据时间间隔</li>
+<li>设置作品下载记录数据备份间隔</li>
 <li>设置获取数据失败时的处理策略</li>
-<li>设置作品筛选规则</li>
+<li>设置自定义作品筛选规则</li>
 <li>设置分批获取数据策略</li>
 <li>设置服务器模式参数验证</li>
 </ul>
 <h1>功能介绍</h1>
 <h2>复制粘贴写入 Cookie</h2>
 <p>参考 <a href="https://github.com/JoeanAmier/TikTokDownloader/blob/master/docs/Cookie%E6%95%99%E7%A8%8B.md">Cookie 提取教程</a>，手动从浏览器复制所需 Cookie 至剪贴板，按照程序提示输入 Cookie 后回车确认，程序会自动处理 Cookie 并写入配置文件。</p>
-<p>如果粘贴 Cookie 至终端后无响应，可能是 Cookie 文本长度超出终端最大文本长度限制，请考虑更换终端或者其他写入方式。</p>
+<p><b>推荐使用该方法获取 Cookie</b>，如果粘贴 Cookie 至终端后无响应，可能是 Cookie 文本长度超出终端最大文本长度限制，请考虑更换终端或者其他写入方式。</p>
 <h2>扫码登录写入 Cookie</h2>
-<p>程序自动获取抖音登录二维码，随后会在终端输出二维码，并使用系统默认图片浏览器打开二维码图片，使用者通过抖音 APP 扫码并登录账号，操作后关闭二维码图片窗口，并根据提示操作是否开始检查登录结果，确认后程序会检查登录结果并将登录后的 Cookie 写入配置文件。</p>
+<p>程序自动获取抖音登录二维码，随后会在终端输出二维码，并使用系统默认图片浏览器打开二维码图片，使用者通过抖音 APP 扫码并登录账号，操作后关闭二维码图片窗口，程序会自动检查登录结果并将登录后的 Cookie 写入配置文件。</p>
+<p><b>注意：</b>扫码登录获取的 Cookie 有效期更短，且频繁扫码登录容易导致账号被风控！</p>
 <h2>终端命令行模式</h2>
 <p>功能最全面的模式，支持全部功能。</p>
-<h3>批量下载账号作品</h3>
+<h3>批量下载账号作品(TikTok)</h3>
+<p><b>注意：该模式为半自动模式，需要手动将 TikTok 账号主页保存为 HTML 文件后再使用本工具批量下载！</b></p>
+<p>支持输入格式：</p>
+<ol>
+<li>单账号：单个 HTML 文件路径</li>
+<li>多账号：包含 HTML 文件的文件夹路径</li>
+</ol>
+<p>如果仅需下载单个账号的发布/喜欢作品，只需输入对应的 HTML 文件路径；如果需要下载多个账号的发布/喜欢作品，可以将全部 HTML 文件放置在同一文件夹内，输入文件夹路径进行处理；每个账号的作品会下载至 <code>root</code> 参数路径下的账号文件夹，账号文件夹格式为 <code>UID123456789_账号昵称_类型</code></p>
+<p><b>HTML 文件获取教程</b></p>
+<ol>
+<li>使用浏览器打开待采集的 TikTok 账号主页页面</li>
+<li>向下滚动页面，直至所有作品完全加载</li>
+<li>按下 <code>F12</code> 打开 <code>开发人员工具</code> 窗口</li>
+<li>切换到 <code>控制台</code> 选项卡</li>
+<li>输入以下命令，按下回车键
+<pre>
+// 获取网页标题
+const title = document.title;
+
+// 创建一个新的 Blob 对象，用于保存 HTML 内容
+const blob = new Blob([document.documentElement.outerHTML], {type: 'text/html'});
+
+// 创建一个下载链接元素
+const downloadLink = document.createElement('a');
+
+// 将网页标题作为文件名
+downloadLink.download = title + '.html';
+
+// 设置下载链接的属性
+downloadLink.href = URL.createObjectURL(blob);
+
+// 将下载链接添加到页面中并模拟点击下载
+document.body.appendChild(downloadLink);
+downloadLink.click();
+
+// 清理下载链接元素
+document.body.removeChild(downloadLink);
+</pre>
+</li>
+<li>浏览器会弹出下载窗口，下载文件即可</li>
+</ol>
+<h3>批量下载账号作品(抖音)</h3>
 <ol>
 <li>使用 <code>settings.json</code> 的 <code>accounts_urls</code> 参数中的账号链接。</li>
 <li>手动输入待采集的账号链接；此选项仅支持批量下载账号发布页作品，暂不支持参数设置。</li>
@@ -487,6 +572,9 @@
 <li><code>https://www.douyin.com/user/账号ID</code></li>
 <li><code>https://www.douyin.com/user/账号ID?modal_id=作品ID</code></li>
 </ul>
+<p>如果需要大批量采集账号作品，建议启用 <code>src/Customizer.py</code> 文件的 <code>rest</code> 函数。</p>
+<p>如果当前账号昵称或账号标识不是有效的文件夹名称时，程序会提示用户输入临时的账号标识，以便程序继续处理账号。</p>
+<p>处理多个账号时，如果某个账号获取数据失败，程序会询问用户是否继续处理（可编辑 <code>src/Customizer.py</code> 文件修改功能）</p>
 <p>每个账号的作品会下载至 <code>root</code> 参数路径下的账号文件夹，账号文件夹格式为 <code>UID123456789_mark_类型</code> 或者 <code>UID123456789_账号昵称_类型</code></p>
 <h3>批量下载链接作品</h3>
 <p>输入作品链接；<strong>支持 TikTok 平台。</strong></p>
@@ -541,6 +629,9 @@
 <li><code>https://www.douyin.com/user/账号ID?modal_id=作品ID</code></li>
 <li><code>https://www.douyin.com/collection/合集ID</code></li>
 </ul>
+<p>如果需要大批量采集合集作品，建议启用 <code>src/Customizer.py</code> 文件的 <code>rest</code> 函数。</p>
+<p>如果当前合集标题或合集标识不是有效的文件夹名称时，程序会提示用户输入临时的合集标识，以便程序继续处理合集。</p>
+<p>处理多个合集时，如果某个合集获取数据失败，程序会询问用户是否继续处理（可编辑 <code>src/Customizer.py</code> 文件修改功能）</p>
 <p>每个合集的作品会下载至 <code>root</code> 参数路径下的合集文件夹，合集文件夹格式为 <code>MIX123456789_mark_合集作品</code> 或者 <code>MIX123456789_合集标题_合集作品</code></p>
 <h3>批量采集账号数据</h3>
 <ol>
@@ -555,28 +646,28 @@
 </ul>
 <p>重复获取相同账号数据时会储存为新的数据行，不会覆盖原有数据；必须设置 <code>storage_format</code> 参数才能正常使用。</p>
 <h3>采集搜索结果数据</h3>
-<h4>输入格式</h4>
-<p><strong>格式：</strong><code>关键词</code> <code>类型</code> <code>页数</code> <code>排序规则</code> <code>时间筛选</code></p>
+<h4>搜索条件输入格式</h4>
+<p><strong>格式：</strong><code>关键词</code> <code>搜索类型</code> <code>页数</code> <code>排序规则</code> <code>时间筛选</code></p>
 <ul>
-<li>搜索类型：<code>综合搜索</code> <code>视频搜索</code> <code>用户搜索</code> <code>直播搜索</code></li>
-<li>排序依据：<code>综合排序</code> <code>最新发布</code> <code>最多点赞</code></li>
+<li>搜索类型：<code>综合搜索</code> <code>视频搜索</code> <code>用户搜索</code> <code>直播搜索</code>（可省略 “ 搜索 ” 字符）</li>
+<li>排序依据：<code>综合排序</code> <code>最多点赞</code> <code>最新发布</code></li>
 <li>时间筛选：<code>0</code>：不限；<code>1</code>：一天内；<code>7</code>：一周内；<code>182</code>：半年内</li>
 </ul>
-<p>参数之间使用空格分隔，<code>类型</code> 和 <code>排序规则</code> 支持输入中文或者对应索引，<code>页数</code> 和 <code>时间筛选</code> 仅支持输入整数。</p>
-<p>程序采集的抖音搜索结果会储存至文件，储存名称格式：<code>搜索时间_搜索类型_关键词_排序依据_时间筛选</code>；不支持直接下载搜索结果作品；必须设置 <code>storage_format</code> 参数才能正常使用。</p>
+<p>参数之间使用空格分隔，<code>搜索类型</code> 和 <code>排序规则</code> 支持输入中文或者对应索引，<code>页数</code> 和 <code>时间筛选</code> 仅支持输入整数。</p>
+<p>程序采集的抖音搜索结果会储存至文件，储存名称格式：<code>搜索数据_搜索时间_搜索类型_关键词_排序依据_时间筛选</code>；不支持直接下载搜索结果作品；必须设置 <code>storage_format</code> 参数才能正常使用。</p>
 <p><code>用户搜索</code> 和 <code>直播搜索</code> 不需要输入排序依据和时间筛选（输入也不会报错）</p>
 <h4>输入示例</h4>
 <p><strong>输入：</strong><code>猫咪</code></p>
 <p><strong>含义：</strong> 关键词：<code>猫咪</code>；搜索类型：<code>综合搜索</code>；页数：<code>1</code>；排序依据：<code>综合排序</code>；时间筛选：<code>不限</code></p>
 <hr>
-<p><strong>输入：</strong><code>猫咪 1 2 1</code> 等效于 <code>猫咪 视频搜索 2 最新发布</code></p>
-<p><strong>含义：</strong> 关键词：<code>猫咪</code>；搜索类型：<code>视频搜索</code>；页数：<code>2</code>；排序依据：<code>最新发布</code>；时间筛选：<code>不限</code></p>
+<p><strong>输入：</strong><code>猫咪 1 2 1</code> 等效于 <code>猫咪 视频搜索 2 最多点赞</code></p>
+<p><strong>含义：</strong> 关键词：<code>猫咪</code>；搜索类型：<code>视频搜索</code>；页数：<code>2</code>；排序依据：<code>最多点赞</code>；时间筛选：<code>不限</code></p>
 <hr>
 <p><strong>输入：</strong><code>猫咪 0 10 0 7</code> 等效于 <code>猫咪 综合搜索 10 综合排序 7</code></p>
 <p><strong>含义：</strong> 关键词：<code>猫咪</code>；搜索类型：<code>综合搜索</code>；页数：<code>10</code>；排序依据：<code>综合排序</code>；时间筛选：<code>一周内</code></p>
 <hr>
-<p><strong>输入：</strong><code>猫咪 1 5 2 182</code> 等效于 <code>猫咪 视频搜索 5 最多点赞 182</code></p>
-<p><strong>含义：</strong> 关键词：<code>猫咪</code>；搜索类型：<code>视频搜索</code>；页数：<code>5</code>；排序依据：<code>最多点赞</code>；时间筛选：<code>半年内</code></p>
+<p><strong>输入：</strong><code>猫咪 1 5 2 182</code> 等效于 <code>猫咪 视频搜索 5 最新发布 182</code></p>
+<p><strong>含义：</strong> 关键词：<code>猫咪</code>；搜索类型：<code>视频搜索</code>；页数：<code>5</code>；排序依据：<code>最新发布</code>；时间筛选：<code>半年内</code></p>
 <hr>
 <p><strong>输入：</strong><code>猫咪 2 2</code> 等效于 <code>猫咪 用户搜索 2</code></p>
 <p><strong>含义：</strong> 关键词：<code>猫咪</code>；搜索类型：<code>用户搜索</code>；页数：<code>2</code></p>
@@ -584,14 +675,16 @@
 <p><strong>输入：</strong><code>猫咪 3 2</code> 等效于 <code>猫咪 直播搜索 2</code></p>
 <p><strong>含义：</strong> 关键词：<code>猫咪</code>；搜索类型：<code>直播搜索</code>；页数：<code>2</code></p>
 <h3>采集抖音热榜数据</h3>
-<p>采集 <code>抖音热榜</code>、<code>娱乐榜</code>、<code>社会榜</code>、<code>挑战榜</code> 数据并储存至文件；必须设置 <code>storage_format</code> 参数才能正常使用。</p>
-<p>储存名称格式：<code>采集时间_热榜名称</code></p>
+<p>无需输入，采集 <code>抖音热榜</code>、<code>娱乐榜</code>、<code>社会榜</code>、<code>挑战榜</code> 数据并储存至文件；必须设置 <code>storage_format</code> 参数才能正常使用。</p>
+<p>储存名称格式：<code>实时热榜数据_采集时间_热榜名称</code></p>
 <h3>批量下载收藏作品</h3>
-<p>需要在配置文件写入已登录的 Cookie，并在 <code>owner_url</code> 参数填入对应的账号主页链接和账号标识（可选）；目前仅支持采集当前 Cookie 对应账号的收藏作品。</p>
+<p>无需输入，需要在配置文件写入已登录的 Cookie，并在 <code>owner_url</code> 参数填入对应的账号主页链接和账号标识（可选）；目前仅支持采集当前 Cookie 对应账号的收藏作品。</p>
 <p>如果未设置 <code>owner_url</code> 参数，程序会使用临时字符串作为账号昵称和 UID。</p>
 <p>账号文件夹格式为 <code>UID123456789_mark_收藏作品</code> 或者 <code>UID123456789_账号昵称_收藏作品</code></p>
 <h2>Web API 接口模式</h2>
-<p>启动服务器，提供 API 调用功能；支持局域网远程访问，可以部署至私有服务器或者公开服务器，建议设置参数验证。</p>
+<p>启动服务器，提供 API 调用功能；支持局域网远程访问，可以部署至私有服务器或者公开服务器，远程部署建议设置参数验证。</p>
+<p>默认禁用局域网访问，如需开启，请修改 <code>src/Customizer.py</code> 文件的 <code>SERVER_HOST</code> 变量。</p>
+<p>部分接口支持传入临时 <code>cookie</code> 参数，如果传入临时 <code>cookie</code> 参数，本次 API 请求会使用临时 <code>cookie</code> 向抖音服务器获取数据，如果没有传入 <code>cookie</code> 参数，程序会使用配置文件的 <code>cookie</code> 参数；需要注意临时 <code>cookie</code> 和配置文件 <code>cookie</code> 参数的有效性；程序不会储存临时 <code>cookie</code> 内容。</p>
 <p>目前支持调用 API 获取数据，暂不支持调用 API 下载文件！</p>
 <p><strong>API 接口通用说明：</strong></p>
 <ul>
@@ -637,7 +730,7 @@ print(response.json())
   "max_retry": "可选参数",
   "max_pages": "可选参数",
   "default_mode": "可选参数",
-  "ffmpeg_path": "可选参数"
+  "ffmpeg": "可选参数"
 }
 ```
 
@@ -650,12 +743,13 @@ print(response.json())
 
 ```json
 {
-  "url": "账号主页链接，字符串，必需",
-  "tab": "发布作品或者喜欢作品，字符串，可选",
-  "earliest": "作品最早发布日期，字符串，可选",
-  "latest": "作品最晚发布日期，字符串，可选",
-  "pages": "账号喜欢作品数据最大请求次数，整数，可选",
-  "source": "是否返回原始数据，布尔值，可选，默认值: false"
+  "url": "账号主页链接，字符串，必需参数",
+  "tab": "发布作品或者喜欢作品，字符串，可选参数，默认值: post",
+  "earliest": "作品最早发布日期，字符串，可选参数",
+  "latest": "作品最晚发布日期，字符串，可选参数",
+  "pages": "账号喜欢作品数据最大请求次数，整数，可选参数",
+  "source": "是否返回原始数据，布尔值，可选参数，默认值: false",
+  "cookie": "抖音 cookie，字符串，可选参数"
 }
 ```
 
@@ -679,8 +773,9 @@ print(response.json())
 
 ```json
 {
-  "url": "作品链接，支持多作品，字符串，必需",
-  "source": "是否返回原始数据，布尔值，可选，默认值: false"
+  "url": "作品链接，支持多作品，字符串，必需参数",
+  "source": "是否返回原始数据，布尔值，可选参数，默认值: false",
+  "cookie": "抖音 cookie，字符串，可选参数"
 }
 ```
 
@@ -704,8 +799,9 @@ print(response.json())
 
 ```json
 {
-  "url": "直播链接，支持多直播，字符串，必需",
-  "source": "是否返回原始数据，布尔值，可选，默认值: false"
+  "url": "直播链接，支持多直播，字符串，必需参数",
+  "source": "是否返回原始数据，布尔值，可选参数，默认值: false",
+  "cookie": "抖音 cookie，字符串，可选参数"
 }
 ```
 
@@ -729,9 +825,10 @@ print(response.json())
 
 ```json
 {
-  "url": "作品链接，字符串，必需",
-  "pages": "作品评论数据最大请求次数，整数，可选",
-  "source": "是否返回原始数据，布尔值，可选，默认值: false"
+  "url": "作品链接，字符串，必需参数",
+  "pages": "作品评论数据最大请求次数，整数，可选参数",
+  "source": "是否返回原始数据，布尔值，可选参数，默认值: false",
+  "cookie": "抖音 cookie，字符串，可选参数"
 }
 ```
 
@@ -755,8 +852,9 @@ print(response.json())
 
 ```json
 {
-  "url": "属于合集的作品链接，字符串，必需",
-  "source": "是否返回原始数据，布尔值，可选，默认值: false"
+  "url": "属于合集的作品链接，字符串，必需参数",
+  "source": "是否返回原始数据，布尔值，可选参数，默认值: false",
+  "cookie": "抖音 cookie，字符串，可选参数"
 }
 ```
 
@@ -780,8 +878,9 @@ print(response.json())
 
 ```json
 {
-  "url": "账号主页链接，支持多账号，字符串，必需",
-  "source": "是否返回原始数据，布尔值，可选，默认值: false"
+  "url": "账号主页链接，支持多账号，字符串，必需参数",
+  "source": "是否返回原始数据，布尔值，可选参数，默认值: false",
+  "cookie": "抖音 cookie，字符串，可选参数"
 }
 ```
 
@@ -805,12 +904,13 @@ print(response.json())
 
 ```json
 {
-  "keyword": "关键词，字符串，必需",
-  "type": "搜索类型，字符串，可选",
-  "page": "结果页数，字符串，可选",
-  "sort_type": "排序依据，字符串，可选",
-  "publish_time": "发布时间，字符串，可选",
-  "source": "是否返回原始数据，布尔值，可选，默认值: false"
+  "keyword": "关键词，字符串，必需参数",
+  "type": "搜索类型，字符串，可选参数",
+  "pages": "结果页数，字符串，可选参数",
+  "sort_type": "排序依据，字符串，可选参数",
+  "publish_time": "发布时间，字符串，可选参数",
+  "source": "是否返回原始数据，布尔值，可选参数，默认值: false",
+  "cookie": "抖音 cookie，字符串，可选参数"
 }
 ```
 
@@ -834,7 +934,7 @@ print(response.json())
 
 ```json
 {
-  "source": "是否返回原始数据，布尔值，可选，默认值: false"
+  "source": "是否返回原始数据，布尔值，可选参数，默认值: false"
 }
 ```
 
@@ -878,10 +978,11 @@ print(response.json())
 ```
 
 <h2>Web UI 交互模式</h2>
-<p>提供浏览器可视化交互界面，支持 <code>批量下载链接作品功能</code> 和 <code>获取直播推流地址功能</code>，支持局域网远程访问，可以部署至私有服务器，不可直接部署至公开服务器。</p>
+<p>提供浏览器可视化交互界面，支持 <code>批量下载链接作品</code> 和 <code>获取直播推流地址</code> 功能，支持局域网远程访问，可以部署至私有服务器，不可直接部署至公开服务器。</p>
+<p>默认禁用局域网访问，如需开启，请修改 <code>src/Customizer.py</code> 文件的 <code>SERVER_HOST</code> 变量。</p>
 <h2>服务器部署模式</h2>
-<p>提供浏览器可视化交互界面，支持 <code>批量下载链接作品功能</code>，用于部署至公开服务器，为网站访客提供作品下载服务。</p>
-<p>为保护访客隐私，<code>服务器部署模式</code> 禁用了数据存储功能，不会记录任何作品提取数据。</p>
+<p>提供浏览器可视化交互界面，支持 <code>批量下载链接作品</code> 功能，用于部署至公开服务器，为网站访客提供作品下载服务，建议设置参数验证。</p>
+<p>默认禁用局域网访问，如需开启，请修改 <code>src/Customizer.py</code> 文件的 <code>SERVER_HOST</code> 变量。</p>
 <p>支持远程修改 <code>settings.json</code> 配置文件，请参考 <code>配置文件修改接口</code></p>
 <h2>启用/禁用检查更新功能</h2>
 <p>启用检查更新功能后，运行程序时会向 <code>https://github.com/JoeanAmier/TikTokDownloader/releases/latest</code>
@@ -892,17 +993,18 @@ print(response.json())
 <li>启用该功能：程序会记录下载成功的作品 ID，如果对作品文件进行移动、重命名或者删除操作，程序不会重复下载该作品，如果想要重新下载该作品，需要删除记录文件中对应的作品 ID 后保存文件并重新运行程序。</li>
 <li>禁用该功能：程序会在下载文件前检测文件是否存在，如果文件存在会自动跳过下载该作品，如果对作品文件进行移动、重命名或者删除操作，程序将会重新下载该作品。</li>
 </ul>
+<p>程序会周期性备份作品下载记录数据，当作品下载记录数据丢失时，程序会尝试通过备份文件恢复数据，备份周期可以通过 <code>src/Customizer.py</code> 文件设置。</p>
 <p>记录文件路径: <code>./cache/IDRecorder.txt</code></p>
 <p><strong>不建议在程序运行过程中访问记录文件！</strong></p>
 <h2>启用/禁用运行日志记录</h2>
 <p>是否将程序运行日志记录保存到文件，默认关闭，日志文件保存路径：<code>./Log</code></p>
+<p>如果在使用过程中发现程序 Bug，可以及时告知作者，并附上日志文件，日志记录有助于作者分析 Bug 原因和修复 Bug。</p>
 <h1>其他功能说明</h1>
 <h2>单次输入多个链接</h2>
-<p><code>批量下载链接作品</code>、<code>获取直播推流地址</code>、<code>采集作品评论数据</code>、<code>批量下载合集作品</code>、<code>批量采集账号数据</code>
+<p><code>批量下载账号作品</code>、<code>批量下载链接作品</code>、<code>获取直播推流地址</code>、<code>采集作品评论数据</code>、<code>批量下载合集作品</code>、<code>批量采集账号数据</code>
 支持单次输入多个链接，实现批量下载 / 提取功能；单次输入多个链接时，链接类型需要保持一致，不支持完整链接与分享链接混合输入。</p>
 <h3>输入示例</h3>
-<p><code>批量采集账号数据模式</code> 输入多个长链接时，需要使用空格分隔，其余模式不需要分隔字符，此处示例使用空格分隔仅仅便于观察区分链接。</p>
-<p>无需对复制的链接进行处理，程序会自动提取输入文本中的有效链接。</p>
+<p>输入多个链接时，需要使用空格分隔；无需对复制的链接进行额外处理，程序会自动提取输入文本中的有效链接。</p>
 <ul>
 <li>支持：<code>https://v.douyin.com/abc/</code> <code>https://v.douyin.com/abc/</code></li>
 <li>支持：<code>https://www.douyin.com/video/123456789</code> <code>https://www.douyin.com/note/123456789</code></li>
@@ -938,7 +1040,7 @@ print(response.json())
 <p>与账号标识作用一致。</p>
 <h3>如何修改标识</h3>
 <p><strong>修改账号标识:</strong> 修改 <code>accounts_urls</code> 的 <code>mark</code> 参数，再次运行 <code>批量下载账号作品</code> 模式，程序会自动应用新的账号标识。</p>
-<p><strong>修改合集标识:</strong> 修改 <code>mix_urls</code> 的 <code>mark</code> 参数，再次运行 <code>批量下载合集作品</code> 模式，程序会自动应用新的账号标识；或者手动输入合集链接，根据程序提示进行设置。</p>
+<p><strong>修改合集标识:</strong> 修改 <code>mix_urls</code> 的 <code>mark</code> 参数，再次运行 <code>批量下载合集作品</code> 模式，程序会自动应用新的账号标识。</p>
 <h3>账户昵称修改</h3>
 <p>在 <code>批量下载账号作品</code> 和 <code>批量下载合集作品</code> 模式下，程序会判断账号昵称是否有修改，如果有修改，程序会自动识别已下载作品文件名称中的账户昵称，并修改至最新账户昵称。</p>
 <h3>AccountCache.json</h3>
