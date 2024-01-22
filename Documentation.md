@@ -561,6 +561,7 @@
 <li>切换到 <code>控制台</code> 选项卡</li>
 <li>输入以下命令，按下回车键
 <pre>
+
 // 获取网页标题
 const title = document.title;
 
