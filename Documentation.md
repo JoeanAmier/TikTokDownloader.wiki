@@ -17,7 +17,7 @@
 <h1>快速入门</h1>
 <ol>
 <li><b>下载 EXE 程序</b> 或者 <b>配置运行环境</b>
-<ol><b>直接运行程序</b>
+<ol><b>下载程序运行</b>
 <li>下载 <a href="https://github.com/JoeanAmier/TikTokDownloader/releases/latest">Releases</a> 发布的 EXE 程序压缩包</li>
 <li>解压后打开程序文件夹，双击运行 <code>main.exe</code></li>
 </ol>
@@ -46,7 +46,7 @@
 <li>输入抖音或 TikTok 作品链接即可下载作品文件</li>
 </ol>
 <h1>获取 Cookie</h1>
-<p><a href="https://github.com/JoeanAmier/TikTokDownloader/blob/master/docs/Cookie%E6%95%99%E7%A8%8B.md">点击查看 Cookie 获取教程</a>，无效的 Cookie 会导致程序获取数据失败或者无法下载高分辨率视频文件；目前尚无检查 Cookie 有效性的方法。</p>
+<p><a href="https://github.com/JoeanAmier/TikTokDownloader/blob/master/docs/Cookie%E6%95%99%E7%A8%8B.md">点击查看 Cookie 获取教程</a>，无效 / 过期的 Cookie 会导致程序获取数据失败或者无法下载高分辨率的视频文件；目前尚无判断 Cookie 无效 / 过期的方法，<a href="https://github.com/JoeanAmier/TikTokDownloader#%E5%85%B3%E4%BA%8E-cookie">更多 Cookie 说明</a>！</p>
 <h1>入门说明</h1>
 <h2>关于终端</h2>
 <p>⭐ 推荐使用 <a href="https://learn.microsoft.com/zh-cn/windows/terminal/install">Windows 终端</a>（Windows 11 自带默认终端）运行程序以便获得最佳彩色交互显示效果！</p>
@@ -158,6 +158,8 @@
 <td align="center">文件下载，数据采集</td>
 </tr>
 </tbody></table>
+<h1>启用功能</h1>
+<p>项目部分功能默认禁用，如需启用功能，请通过源码运行项目，并将相应代码取消注释！</p>
 <h1>配置文件</h1>
 <p>配置文件：项目根目录下的 <code>settings.json</code> 文件，可以自定义设置程序部分运行参数。</p>
 <p><b><code>cookie</code> 参数为必需参数，必须设置该参数才能正常使用程序</b>；其余参数可以根据实际需求进行修改！</p>
@@ -561,7 +563,6 @@
 <li>切换到 <code>控制台</code> 选项卡</li>
 <li>输入以下命令，按下回车键
 <pre>
-
 // 获取网页标题
 const title = document.title;
 
