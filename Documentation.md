@@ -58,7 +58,12 @@
 <li>方式二：使用 <code>docker pull joeanamier/tiktokdownloader</code> 命令拉取镜像</li>
 </ul>
 <li>创建容器：<code>docker run -it joeanamier/tiktokdownloader</code></li>
-<li>重新启动容器：<code>docker start -i 容器名称</code></li>
+<li>运行容器
+<ul>
+<li>启动容器：<code>docker start -i 容器名称/容器 ID</code></li>
+<li>重启容器：<code>docker restart -i 容器名称/容器 ID</code></li>
+</ul>
+</li>
 </ol>
 <p>Docker 容器无法直接访问宿主机的文件系统，部分功能不可用，例如：<code>从浏览器获取 Cookie</code>；其他功能如有异常请反馈！</p>
 <h1>获取 Cookie</h1>
@@ -140,7 +145,7 @@
 </tr>
 <tr>
 <td align="center"><code>https://www.douyin.com/lvdetail/作品ID</code></td>
-<td align="center">视频（暂不支持）</td>
+<td align="center">视频（不会支持）</td>
 </tr>
 </tbody></table>
 <ul>
@@ -253,8 +258,8 @@ https://www.douyin.com/note/123456789
 </tr>
 <tr>
 <td align="center">earliest</td>
-<td align="center">str</td>
-<td align="center">作品最早发布日期, 格式: <code>2023/1/1</code>, 设置为空字符串代表不限制, <strong>属于 accounts_urls 子参数</strong></td>
+<td align="center">str | float | int</td>
+<td align="center">作品最早发布日期, 格式: <code>2023/1/1</code>、<code>整数</code>、<code>浮点数</code>, 设置为空字符串代表不限制, 设置为数值代表基于 <code>latest</code>参数的前 XX 天, <strong>属于 accounts_urls 子参数</strong></td>
 </tr>
 <tr>
 <td align="center">latest</td>
@@ -457,6 +462,14 @@ https://www.douyin.com/note/123456789
       "earliest": "",
       "latest": "",
       "enable": false
+    },
+    {
+      "mark": "",
+      "url": "账号主页链接-3",
+      "tab": "post",
+      "earliest": 30,
+      "latest": "2024/11/1",
+      "enable": true
     }
   ],
   "accounts_urls_tiktok": "参数规则与 accounts_urls 一致",
@@ -579,19 +592,28 @@ https://www.douyin.com/note/123456789
 {
   "accounts_urls": [
     {
-      "mark": "账号标识",
+      "mark": "账号标识-1",
       "url": "账号主页链接",
       "tab": "post",
       "earliest": "2023/12/1",
       "latest": "",
+      "enable": true
+    },
+    {
+      "mark": "账号标识-2",
+      "url": "账号主页链接",
+      "tab": "post",
+      "earliest": 30,
+      "latest": "2024/12/1",
       "enable": true
     }
   ]
 }
 ```
 
-<p>如果已经采集某账号的全部发布作品，建议设置 <code>earliest</code> 和 <code>latest</code> 参数以减少后续采集请求次数。</p>
-<p>例如：将 <code>earliest</code> 参数设置为 <code>2023/12/1</code>，程序获取账号发布作品数据时，不会获取早于 <code>2023/12/1</code> 的作品数据，可减少请求次数提高运行效率；<code>accounts_urls_tiktok</code>参数规则一致。</p>
+<p>如果已经采集某账号的全部发布作品，建议设置 <code>earliest</code> 和 <code>latest</code> 参数以减少后续采集请求次数，提高程序运行效率；<code>accounts_urls_tiktok</code>参数规则一致。</p>
+<p>示例：将 <code>earliest</code> 参数设置为 <code>2023/12/1</code>，程序获取账号发布作品数据时，不会获取早于 <code>2023/12/1</code> 的作品数据。</p>
+<p>示例：将 <code>earliest</code> 参数设置为 <code>30</code>，<code>latest</code> 参数设置为 <code>2024/12/1</code>，程序获取账号发布作品数据时，仅获取 2024 年 12 月 1 日当天及之前 30 天内发布的作品数据。</p>
 <h3>文件储存路径</h3>
 
 ```json
@@ -703,7 +725,6 @@ https://www.douyin.com/note/123456789
 <li>设置平台参数更新间隔</li>
 <li>设置彩色交互提示颜色</li>
 <li>设置请求数据延时间隔</li>
-<li>设置获取数据失败时的处理策略</li>
 <li>设置自定义作品筛选规则</li>
 <li>设置分批获取数据策略</li>
 <li>设置服务器模式参数验证</li>
@@ -714,6 +735,7 @@ https://www.douyin.com/note/123456789
 <p>如果粘贴 Cookie 至终端后无响应，可能是 Cookie 文本长度超出终端最大文本长度限制，请考虑更换终端或者其他写入方式。</p>
 <h2>从浏览器获取 Cookie</h2>
 <p>自动读取本地浏览器的 Cookie 数据，并提取所需 Cookie 写入配置文件。</p>
+<p>Windows 系统需要以管理员身份运行程序才能读取 Chromium、Chrome、Edge 浏览器 Cookie！</p>
 <h2>扫码登录获取 Cookie</h2>
 <p>程序自动获取抖音登录二维码，随后会在终端输出二维码，并使用系统默认图片浏览器打开二维码图片，使用者通过抖音 APP 扫码并登录账号，操作后关闭二维码图片窗口，程序会自动检查登录结果并将登录后的 Cookie 写入配置文件。</p>
 <p><b>注意：</b>扫码登录可能会导致抖音账号被风控，该功能仅限学习研究，未来可能禁用或移除该功能！</p>
@@ -734,7 +756,6 @@ https://www.douyin.com/note/123456789
 <p>如果需要大批量采集账号作品，建议启用 <code>src/custom/function.py</code> 文件的 <code>suspend</code> 函数。</p>
 <p><b>批量下载账号喜欢作品时需要使用已登录的 Cookie，否则程序无法正常获取账号消息！</b></p>
 <p>如果当前账号昵称或账号标识不是有效的文件夹名称时，程序会提示用户输入临时的账号标识，以便程序继续处理账号。</p>
-<p>处理多个账号时，如果某个账号获取数据失败，程序会询问用户是否继续处理（可编辑 <code>src/custom/function.py</code> 文件修改功能）</p>
 <p>每个账号的作品会下载至 <code>root</code> 参数路径下的账号文件夹，账号文件夹格式为 <code>UID123456789_mark_类型</code> 或者 <code>UID123456789_账号昵称_类型</code></p>
 <h3>批量下载链接作品(抖音)</h3>
 <ol>
@@ -810,7 +831,6 @@ https://www.douyin.com/note/123456789
 </ul>
 <p>如果需要大批量采集合集作品，建议启用 <code>src/custom/function.py</code> 文件的 <code>suspend</code> 函数。</p>
 <p>如果当前合集标题或合集标识不是有效的文件夹名称时，程序会提示用户输入临时的合集标识，以便程序继续处理合集。</p>
-<p>处理多个合集时，如果某个合集获取数据失败，程序会询问用户是否继续处理（可编辑 <code>src/custom/function.py</code> 文件修改功能）</p>
 <p>每个合集的作品会下载至 <code>root</code> 参数路径下的合集文件夹，合集文件夹格式为 <code>MIX123456789_mark_合集作品</code> 或者 <code>MIX123456789_合集标题_合集作品</code></p>
 <h3>采集账号详细数据(抖音)</h3>
 <p><b><code>5.4</code> 版本将会暂时移除该功能，后续版本可能重新开放！</b></p>
@@ -881,7 +901,6 @@ https://www.douyin.com/note/123456789
 </ul>
 <p>如果需要大批量采集账号作品，建议启用 <code>src/custom/function.py</code> 文件的 <code>suspend</code> 函数。</p>
 <p>如果当前账号昵称或账号标识不是有效的文件夹名称时，程序会提示用户输入临时的账号标识，以便程序继续处理账号。</p>
-<p>处理多个账号时，如果某个账号获取数据失败，程序会询问用户是否继续处理（可编辑 <code>src/custom/function.py</code> 文件修改功能）</p>
 <p>每个账号的作品会下载至 <code>root</code> 参数路径下的账号文件夹，账号文件夹格式为 <code>UID123456789_mark_类型</code> 或者 <code>UID123456789_账号昵称_类型</code></p>
 <h3>批量下载链接作品(TikTok)</h3>
 <ol>
@@ -908,7 +927,6 @@ https://www.douyin.com/note/123456789
 </ul>
 <p>如果需要大批量采集合集作品，建议启用 <code>src/custom/function.py</code> 文件的 <code>suspend</code> 函数。</p>
 <p>如果当前合集标题或合集标识不是有效的文件夹名称时，程序会提示用户输入临时的合集标识，以便程序继续处理合集。</p>
-<p>处理多个合集时，如果某个合集获取数据失败，程序会询问用户是否继续处理（可编辑 <code>src/custom/function.py</code> 文件修改功能）</p>
 <p>每个合集的作品会下载至 <code>root</code> 参数路径下的合集文件夹，合集文件夹格式为 <code>MIX123456789_mark_合集作品</code> 或者 <code>MIX123456789_合集标题_合集作品</code></p>
 <h3>获取直播推流地址(TikTok)</h3>
 <p>输入直播链接，不支持已结束的直播。</p>
