@@ -287,8 +287,8 @@ built with gcc 14.2.0 (crosstool-NG 1.26.0.106_ed12fa6)
 </tr>
 <tr>
 <td align="center"><i>latest</i></td>
-<td align="center">str</td>
-<td align="center">作品最晚发布日期，格式：<code>2023/1/1</code>；<strong>属于 accounts_urls 子参数</strong></td>
+<td align="center">str | float | int</td>
+<td align="center">作品最晚发布日期，格式：<code>2023/1/1</code>、<code>整数</code>、<code>浮点数</code>；设置为数值代表基于当天的前 XX 天，<strong>属于 accounts_urls 子参数</strong></td>
 <td align="center">不限制</td>
 </tr>
 <tr>
@@ -405,7 +405,7 @@ built with gcc 14.2.0 (crosstool-NG 1.26.0.106_ed12fa6)
 <td align="center">false</td>
 </tr>
 <tr>
-<td align="center">original_cover</td>
+<td align="center">static_cover</td>
 <td align="center">bool</td>
 <td align="center">是否下载视频作品静态封面图</td>
 <td align="center">false</td>
@@ -569,7 +569,7 @@ built with gcc 14.2.0 (crosstool-NG 1.26.0.106_ed12fa6)
   },
   "cookie_tiktok": "参数规则与 cookie 一致",
   "dynamic_cover": false,
-  "original_cover": false,
+  "static_cover": false,
   "proxy": "http://127.0.0.1:9999",
   "proxy_tiktok": "参数规则与 proxy 一致",
   "twc_tiktok": "",
@@ -677,6 +677,7 @@ built with gcc 14.2.0 (crosstool-NG 1.26.0.106_ed12fa6)
 <p>如果已经采集某账号的全部发布作品，建议设置 <code>earliest</code> 和 <code>latest</code> 参数以减少后续采集请求次数，提高程序运行效率；<code>accounts_urls_tiktok</code>参数规则一致。</p>
 <p>示例：将 <code>earliest</code> 参数设置为 <code>2023/12/1</code>，程序获取账号发布作品数据时，不会获取早于 <code>2023/12/1</code> 的作品数据。</p>
 <p>示例：将 <code>earliest</code> 参数设置为 <code>30</code>，<code>latest</code> 参数设置为 <code>2024/12/1</code>，程序获取账号发布作品数据时，仅获取 2024 年 12 月 1 日当天及之前 30 天内发布的作品数据。</p>
+<p>示例：将 <code>earliest</code> 参数设置为 <code>15</code>，<code>latest</code> 参数设置为 <code>5</code>，程序获取账号发布作品数据时，仅获取前 5 天 ~ 前 20 天之间发布的作品数据。</p>
 <h3>文件储存路径</h3>
 
 ```json
@@ -1185,7 +1186,7 @@ print(response.json())
   "storage_format": "可选参数",
   "cookie": "可选参数",
   "dynamic_cover": "可选参数",
-  "original_cover": "可选参数",
+  "static_cover": "可选参数",
   "proxies": "可选参数",
   "download": "可选参数",
   "max_size": "可选参数",
